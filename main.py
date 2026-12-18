@@ -21,12 +21,12 @@ import makefun_bars
 
 # Tuned on walk-forward folds and a mirrored-regime copy of the dev window,
 # never on the full dev score alone: median fold margin, not peak PnL.
-WASH_R6 = 0.025        # 6h trailing drop that counts as a washout
-WASH_RSI = 42.0        # oversold ceiling for a washout entry
+WASH_R6 = 0.035        # 6h trailing drop that counts as a washout
+WASH_RSI = 38.0        # oversold ceiling for a washout entry
 TREND_R12 = 0.025      # 12h trailing gain that counts as a trend
 TAKE = 0.07            # take-profit on cost
-STOP = 0.06            # stop-loss on cost
-MAX_HOLD = 40          # bars before a position is recycled
+STOP = 0.08            # stop-loss on cost (washouts need room to breathe)
+MAX_HOLD = 48          # bars before a position is recycled
 TRAIL = 0.04           # trend exit: fall from peak close
 RSI_EXIT = 64.0        # washout exit once momentum normalises
 SIZE = 0.23            # equity fraction per fresh position (cap is 0.25)
