@@ -23,7 +23,7 @@ import makefun_bars
 # never on the full dev score alone: median fold margin, not peak PnL.
 WASH_R6 = 0.035        # 6h trailing drop that counts as a washout
 WASH_RSI = 38.0        # oversold ceiling for a washout entry
-TREND_R12 = 0.025      # 12h trailing gain that counts as a trend
+TREND_R12 = 0.04       # 12h trailing gain that counts as a trend
 TAKE = 0.07            # take-profit on cost
 STOP = 0.08            # stop-loss on cost (washouts need room to breathe)
 MAX_HOLD = 48          # bars before a position is recycled
