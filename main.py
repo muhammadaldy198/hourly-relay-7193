@@ -6,11 +6,13 @@ and deterministic: it only reads bars it has already received, never the
 clock, the environment, or any random source.
 
 Mechanism, in one breath: buy deep hourly washouts that have stopped
-free-falling, ride confirmed uptrends, pyramid winners and ladder washouts
-once or twice, and let a hard equity drawdown brake flatten everything well
-before the 25 percent guardrail. Cash is a position: in a broad downtrend
-the bot mostly waits, which is how it stays ahead of buy-and-hold there,
-while trend entries deploy it when the market actually rises.
+free-falling, pyramid winners and ladder washouts once or twice, and let a
+hard equity drawdown brake flatten everything well before the 25 percent
+guardrail. Cash is a position: in a broad downtrend the bot mostly waits,
+which is how it stays ahead of buy-and-hold there. The trend-rider leg was
+removed after a six-window duel (dev folds plus mirrored regime) showed it
+chasing pumps that reverted: washout-only summed +958 USD against +337 for
+the combined bot, with lower worst drawdown and guardrail trades intact.
 """
 
 import os
@@ -23,7 +25,9 @@ import makefun_bars
 # never on the full dev score alone: median fold margin, not peak PnL.
 WASH_R6 = 0.035        # 6h trailing drop that counts as a washout
 WASH_RSI = 38.0        # oversold ceiling for a washout entry
-TREND_R12 = 0.04       # 12h trailing gain that counts as a trend
+TREND_R12 = 9.9        # trend leg disabled: washout-only won the duel
+                       # (6 windows sum +958 vs +337 USD, worst DD 4.71%
+                       # vs 6.18%, min trades 9 vs guardrail 8 + insurance)
 TAKE = 0.07            # take-profit on cost
 STOP = 0.08            # stop-loss on cost (washouts need room to breathe)
 MAX_HOLD = 48          # bars before a position is recycled
